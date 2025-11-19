@@ -1,0 +1,377 @@
+:root {
+  /* Colores Azules para Los Primos */
+  --color-principal: #39b6ff; /* Azul Claro/Cielo (Headers, Acents) */
+  --color-secundario: #ffffff; /* Blanco */
+  --color-acento: #1a66cc; /* Amarillo (Para botones de acción y acentos) */
+  --color-fondo: #F0F8FF; /* Azul muy claro/Blanco Azulado */
+  --color-texto: #333;
+}
+
+/* --- ESTILOS BASE Y CUERPO --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  margin: 0;
+  color: var(--color-texto);
+  line-height: 1.6;
+  /* padding-top: 130px; es mejor usar 60px para index ya que no es tan alto como el registro */
+  padding-top: 130px; 
+  
+  /* FONDO PATRÓN CON OPACIDAD (linear-gradient con color de fondo semi-transparente) */
+  background-image: 
+    linear-gradient(rgba(240, 248, 255, 0.7), rgba(240, 248, 255, 0.7)), 
+    url('../ima/vector_taco.png'); 
+  background-repeat: repeat; 
+  background-size: 150px; 
+  background-attachment: fixed; 
+  background-color: var(--color-fondo); 
+}
+
+/* Estilo Base para las Nuevas Secciones */
+.seccion-base {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.seccion-base h2 {
+    font-size: 2.5rem;
+    color: var(--color-principal);
+    margin-bottom: 2rem;
+    border-bottom: 3px solid var(--color-acento);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+}
+
+/* --- HEADER (CABECERA) --- */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: var(--color-principal);
+  z-index: 1000;
+  padding: 1rem 0;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.logo-link {
+    text-decoration: none;
+    display: block; 
+}
+
+.logo img {
+    max-height: 100px; 
+}
+
+/* --- SECCIÓN HERO (IMAGEN PRINCIPAL) --- */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  border-bottom: 20px solid var(--color-principal);
+  
+  /* IMAGEN DE FONDO APLICADA AQUÍ */
+  background-image: url('../ima/tacos.png'); 
+  background-size: cover; 
+  background-position: center; 
+  background-repeat: no-repeat;
+}
+
+/* ELIMINAMOS la imagen del HTML, ya no se necesita .hero img */
+
+.hero .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Capa semi-transparente sobre la imagen de los tacos */
+  background-color: rgba(57, 182, 255, 0.3); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  color: var(--color-secundario);
+  font-size: 4.5rem;
+  text-shadow: 3px 3px 10px #000;
+  text-align: center;
+}
+
+/* --- SECCIÓN INTRO (BIENVENIDA) --- */
+
+.intro {
+  background-color: var(--color-secundario); /* Fondo blanco puro para contraste */
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.intro-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.intro h2 {
+    color: var(--color-principal);
+    margin-bottom: 1rem;
+    border-bottom: none; /* Quitamos la línea de h2 de aquí */
+}
+
+/* --- ESTILO DE BOTONES GENERALES ---*/
+
+.boton-registro, .boton-primario {
+    padding: 15px 30px;
+    margin: 20px 10px;
+    color: white;
+    background: var(--color-principal);
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.boton-secundario {
+    padding: 15px 30px;
+    margin: 20px 10px;
+    color:white;
+    background: var(--color-principal);
+    border-radius: 8px;
+    border: none;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+}
+
+.boton-registro:hover, .boton-primario:hover{
+    background: #1cacff;
+    cursor:pointer;
+}
+
+.boton-secundario:hover {
+    background: #1cacff;
+    cursor:pointer;
+}
+
+/* --- SECCIÓN RESEÑAS --- */
+
+.reseñas {
+    background-color: rgba(255, 255, 255, 0.7); /* Fondo semi-transparente para destacar */
+}
+
+.contenedor-reseñas {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.tarjeta-reseña {
+    background-color: var(--color-secundario);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 350px;
+    text-align: center;
+}
+
+.cliente-foto {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--color-acento);
+}
+
+.reseña-texto {
+    font-style: italic;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.reseña-nombre {
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+/* --- SECCIÓN MULTIMEDIA (Videos y Audio) --- */
+
+.multimedia {
+    background-color: var(--color-principal);
+    color: var(--color-secundario);
+}
+
+.multimedia h2 {
+    color: var(--color-secundario);
+    border-bottom: 3px solid var(--color-acento);
+}
+
+.contenedor-videos {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-bottom: 3rem;
+}
+
+.video-item {
+    background: rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.video-item h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.video-item iframe {
+    max-width: 100%;
+    min-height: 250px;
+}
+
+.jingle {
+    margin-top: 2rem;
+}
+
+/* --- SECCIÓN PUBLICACIONES --- */
+
+.contenedor-publicaciones {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.tarjeta-publicacion {
+    max-width: 300px;
+    background-color: var(--color-secundario);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-publicacion:hover {
+    transform: translateY(-5px);
+}
+
+.tarjeta-publicacion img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.tarjeta-publicacion h3, .tarjeta-publicacion p {
+    padding: 15px;
+    margin: 0;
+}
+
+/* --- SECCIÓN INTERACCIÓN (Encuesta/Suscripción) --- */
+
+.interaccion {
+    background-color: var(--color-fondo);
+}
+
+.contenedor-interaccion {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.caja-interaccion {
+    max-width: 400px;
+    padding: 30px;
+    background-color: var(--color-secundario);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.caja-interaccion h3 {
+    color: var(--color-principal);
+    margin-bottom: 15px;
+}
+
+/* --- SECCIÓN UBICACIÓN --- */
+
+.ubicacion p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.mapa-contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 5px solid var(--color-acento);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mapa-contenedor iframe {
+    display: block;
+}
+
+/* --- FOOTER (PIE DE PÁGINA) --- */
+
+.pie-pagina {
+    background-color: var(--color-principal); /* Un azul más oscuro que el principal */
+    color: var(--color-secundario);
+    padding: 3rem 2rem 1rem;
+    text-align: center;
+    clear: both;
+}
+
+.contenedor-footer {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto 2rem;
+    text-align: left;
+}
+
+.contenedor-footer h3 {
+    color: var(--color-acento);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.info-contacto p a {
+    color: var(--color-secundario);
+    text-decoration: none;
+}
+
+.redes-sociales {
+    padding-top: 15px;
+}
+
+.iconos-redes a {
+    color: var(--color-secundario);
+    font-size: 2rem;
+    margin: 0 10px;
+    /* Se recomienda usar íconos de fuentes (FontAwesome) para redes */
+    text-decoration: none;
+}
+
+.derechos {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.9rem;
+}
